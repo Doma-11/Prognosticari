@@ -1,0 +1,148 @@
+.matches-tournament-name {
+    margin-top: calc(-1 * var(--spacing-xs));
+    color: var(--color-text-secondary);
+}
+
+.matches-week-controls {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: var(--spacing-xs);
+}
+
+.matches-week-controls > button {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 0;
+}
+
+.matches-save-status {
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+.matches-save-status:empty {
+    height: 0;
+    margin-top: calc(-1 * var(--spacing-md));
+}
+
+.matches-page .matches-card {
+    scroll-margin-top: 9rem;
+    background-color: var(--color-surface);
+}
+
+.matches-page .matches-card--finished {
+    border-color: var(--color-border);
+}
+
+.matches-card-status {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.matches-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-secondary);
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+.matches-card--finished .matches-status {
+    color: var(--color-text-secondary);
+}
+
+.matches-card-matchup {
+    background-color: var(--color-surface-secondary);
+}
+
+.matches-scoreboard {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-xs);
+    text-align: center;
+}
+
+.matches-scoreboard time {
+    display: grid;
+    gap: 2px;
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+    line-height: 1.25;
+}
+
+.matches-scoreboard time > span:last-child {
+    color: var(--color-text-primary);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.matches-card .matches-edit-pick {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    min-height: 44px;
+
+    color: var(--color-primary);
+    background-color: color-mix(
+        in srgb, var(--color-primary) 12%, var(--color-surface)
+    );
+    border: 1px solid var(--color-primary);
+}
+
+.matches-card .matches-edit-pick:hover {
+    background-color: color-mix(
+        in srgb, var(--color-primary) 20%, var(--color-surface)
+    );
+}
+
+.matches-saved-result {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-xs) var(--spacing-md);
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+}
+
+.matches-saved-result strong {
+    color: var(--color-text-primary);
+}
+
+[data-tournament-theme="champions-league"] .matches-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-block-start: 2px solid var(--color-primary);
+
+    --match-card-overlay: rgb(5 10 32 / 64%);
+}
+
+[data-tournament-theme="champions-league"] .matches-card::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(var(--match-card-overlay), var(--match-card-overlay)),
+        url("../assets/uefa_champions_league_starball_01.jpg");
+    background-position: center, center 45%;
+    background-size: cover;
+    filter: blur(3px);
+}
+
+[data-tournament-theme="champions-league"] .matches-card--finished {
+    --match-card-overlay: rgb(5 10 32 / 79%);
+
+    border-block-start-color: var(--color-border);
+}
+
+[data-tournament-theme="champions-league"] .matches-card-matchup {
+    background-color: rgb(7 13 35 / 35%);
+}

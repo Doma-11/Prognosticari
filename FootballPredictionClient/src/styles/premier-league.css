@@ -1,0 +1,253 @@
+.main-layout[data-tournament-theme="premier-league"] {
+    --color-background: #0b1014;
+    --color-surface: #1b1427;
+    --color-surface-secondary: #282036;
+    --color-text-primary: #f7f3ff;
+    --color-text-secondary: #c1b6cf;
+    --color-border: #48335c;
+    --color-primary: #33efb2;
+    --color-primary-hover: #7af6cc;
+    --color-on-primary: #09241a;
+    --color-success: #33efb2;
+    --color-warning: #ffd37a;
+    --color-error: #ff829d;
+    --color-navigation: rgb(17 16 24 / 96%);
+    --shadow-card: 0 12px 28px rgb(7 3 20 / 30%);
+    --competition-lilac: #d29af7;
+    --competition-card-finish: #151623;
+
+    color-scheme: dark;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    background-image:
+        radial-gradient(ellipse at 82% 0%, #60138a, transparent 28rem),
+        radial-gradient(ellipse at 4% 2%, #301655, transparent 23rem);
+    background-repeat: no-repeat;
+}
+
+:root[data-theme="light"] .main-layout[data-tournament-theme="premier-league"] {
+    --color-background: #fbf8fe;
+    --color-surface: #fffaff;
+    --color-surface-secondary: #f2e8fb;
+    --color-text-primary: #281536;
+    --color-text-secondary: #5e4d6c;
+    --color-border: #d9c6e8;
+    --color-primary: #00684d;
+    --color-primary-hover: #004d38;
+    --color-on-primary: #ffffff;
+    --color-success: #00684d;
+    --color-warning: #805300;
+    --color-error: #a12142;
+    --color-navigation: rgb(251 248 254 / 96%);
+    --shadow-card: 0 10px 24px rgb(55 22 80 / 10%);
+    --competition-lilac: #7132a0;
+    --competition-card-finish: #f5eefb;
+
+    color-scheme: light;
+    background-image: radial-gradient(ellipse at 82% 0%, #e9d1fa, transparent 28rem);
+}
+
+[data-tournament-theme="premier-league"] .matches-card,
+[data-tournament-theme="premier-league"] .home-prediction-card {
+    border-block-start: 2px solid #aa5ae1;
+    background-image:
+        radial-gradient(ellipse at 100% 0%, rgb(148 57 202 / 30%), transparent 58%),
+        radial-gradient(ellipse at 0% 6%, rgb(68 103 196 / 22%), transparent 46%),
+        linear-gradient(155deg, var(--color-surface-secondary), var(--color-surface) 75%);
+}
+
+[data-tournament-theme="premier-league"] .matches-card--finished {
+    border-block-start-color: var(--color-border);
+    background-image: linear-gradient(145deg, var(--color-surface), var(--competition-card-finish));
+}
+
+[data-tournament-theme="premier-league"] .matches-card-matchup {
+    background-color: transparent;
+}
+
+[data-tournament-theme="premier-league"] .matches-scoreboard time,
+[data-tournament-theme="premier-league"] .matches-status,
+[data-tournament-theme="premier-league"] .competition-club-points {
+    color: var(--color-primary);
+}
+
+[data-tournament-theme="premier-league"] .matches-edit-pick {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.competition-club-table [data-zone="champions"],
+.competition-zone-legend [data-zone="champions"] {
+    --zone-color: #2cca90;
+}
+
+.competition-club-table [data-zone="europa"],
+.competition-zone-legend [data-zone="europa"] {
+    --zone-color: #5186f3;
+}
+
+.competition-club-table [data-zone="relegation"],
+.competition-zone-legend [data-zone="relegation"] {
+    --zone-color: #ed5874;
+}
+
+.competition-club-table tr[data-zone] {
+    background-color: color-mix(in srgb, var(--zone-color) 9%, transparent);
+}
+
+.competition-club-table .competition-club-rank {
+    position: relative;
+}
+
+.competition-club-table tr[data-zone] .competition-club-rank::before {
+    content: "";
+    position: absolute;
+    inset-block: 25%;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--zone-color);
+}
+
+.competition-zone-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm) var(--spacing-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+}
+
+.competition-zone-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.competition-zone-legend li::before {
+    content: "";
+    flex: 0 0 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--zone-color);
+}
+
+.competition-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.competition-stat-panel {
+    display: grid;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
+[data-tournament-theme="premier-league"] .competition-stat-panel {
+    border: 1px solid var(--color-border);
+    background-image: linear-gradient(145deg, var(--color-surface), var(--competition-card-finish));
+}
+
+.competition-stats-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacing-sm);
+}
+
+.competition-stats-heading > span,
+.competition-player small,
+.competition-leader-value small,
+.competition-leader-note,
+.competition-player-rank {
+    color: var(--color-text-secondary);
+}
+
+.competition-leader {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+}
+
+.competition-leader-copy {
+    display: grid;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
+.competition-leader-copy h3,
+.competition-player {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-width: 0;
+}
+
+.competition-leader-copy h3,
+.competition-player-total {
+    color: var(--color-primary);
+}
+
+.competition-leader-copy svg,
+.competition-player img {
+    flex-shrink: 0;
+}
+
+.competition-player img {
+    object-fit: contain;
+}
+
+.competition-player strong,
+.competition-player small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.competition-leader-value {
+    display: grid;
+    justify-items: end;
+    line-height: 1;
+}
+
+.competition-leader-value strong {
+    font-size: clamp(2.4rem, 11vw, 4rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.competition-leader-value small {
+    margin-top: var(--spacing-xs);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.competition-leader-note {
+    grid-column: 1 / -1;
+    font-size: 0.875rem;
+}
+
+.competition-player-ranking h3 {
+    color: var(--competition-lilac, var(--color-primary));
+}
+
+.competition-player-ranking ol {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.competition-player-ranking li {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding-block: var(--spacing-sm);
+    border-top: 1px solid var(--color-border);
+}

@@ -1,0 +1,1 @@
+export const SESSION_REJECTED_EVENT = 'prognosticari:session-rejected';

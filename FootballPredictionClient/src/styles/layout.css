@@ -1,0 +1,57 @@
+
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
+    max-width: var(--content-max-width);
+
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 1100px) {
+    .main-content {
+        padding-bottom: calc(
+            100px + env(safe-area-inset-bottom, 0px)
+        );
+    }
+}
+
+@media (max-width: 600px) {
+    .main-content {
+        padding-top: var(--spacing-lg);
+        padding-inline: var(--spacing-md);
+    }
+}
+
+
+.tournaments-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+    overflow-wrap: anywhere;
+}
+
+.tournaments-page > *,
+.tournaments-page form,
+.tournaments-page form > * {
+    min-width: 0;
+}
+
+.tournaments-page form {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.tournaments-page input,
+.tournaments-page select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+}

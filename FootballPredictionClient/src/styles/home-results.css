@@ -1,0 +1,177 @@
+.home-results {
+    background-color: var(--color-surface);
+}
+
+.home-results-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacing-xs) var(--spacing-sm);
+}
+
+.home-results-heading > strong {
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.home-results-meta,
+.home-results-center > span:not(.home-results-score) {
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+}
+
+.home-results-list {
+    display: grid;
+    gap: var(--spacing-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-results-match-card {
+    display: grid;
+    gap: var(--spacing-sm);
+    min-width: 0;
+    padding: var(--spacing-sm);
+    background-color: var(--color-surface-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    text-align: center;
+}
+
+.home-results-matchup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: var(--spacing-xs);
+    align-items: center;
+}
+
+.home-results-club {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--spacing-xs);
+    min-width: 0;
+    color: var(--color-text-primary);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.home-results-club--lost {
+    color: var(--color-text-secondary);
+}
+
+.home-results-club img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.home-results-center {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-xs);
+}
+
+.home-results-score {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    color: var(--color-text-primary);
+    font-size: 1.25rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.home-results-score > span:nth-child(2),
+.home-results-score > span:nth-child(4) {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.75rem;
+    min-height: 1.875rem;
+    padding-inline: var(--spacing-xs);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.home-results-pick-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs) var(--spacing-md);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    font-size: 0.8125rem;
+}
+
+.home-results-points-line {
+    display: flex;
+    justify-content: center;
+}
+
+.home-results-points {
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 750;
+}
+
+.home-results-points--red {
+    color: #861b2a;
+    background-color: #ffd9df;
+}
+
+.home-results-points--orange {
+    color: #783108;
+    background-color: #ffe0c2;
+}
+
+.home-results-points--yellow {
+    color: #634900;
+    background-color: #fff0ae;
+}
+
+.home-results-points--green {
+    color: #125432;
+    background-color: #bcf6d5;
+}
+
+.home-results-link {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-height: 44px;
+    font-weight: 650;
+}
+
+[data-tournament-theme="champions-league"] .home-results {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-block-start: 2px solid var(--color-primary);
+}
+
+[data-tournament-theme="champions-league"] .home-results::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(rgb(5 10 32 / 72%), rgb(5 10 32 / 84%)),
+        url("../assets/uefa_champions_league_starball_01.jpg") center / cover;
+    filter: blur(3px);
+}
+
+[data-tournament-theme="champions-league"] .home-results-match-card {
+    background-color: rgb(20 30 68 / 85%);
+}

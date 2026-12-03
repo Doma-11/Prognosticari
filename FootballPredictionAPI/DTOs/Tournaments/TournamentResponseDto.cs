@@ -9,5 +9,7 @@
         public DateOnly EndDate { get; set; }
         public int CreatedByUserId { get; set; }
         public int ParticipantCount { get; set; }
+
+        public string? InvitationCode { get; set; }
     }
 }
