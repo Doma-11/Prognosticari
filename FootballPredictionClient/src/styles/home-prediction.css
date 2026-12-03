@@ -1,0 +1,207 @@
+.home-prediction-carousel {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-large);
+}
+
+.home-prediction-slide {
+    transform-origin: 50% 85%;
+}
+
+.home-prediction-slide[data-slide="leave-next"] {
+    animation: prediction-flick-left 180ms cubic-bezier(0.35, 0, 0.8, 0.4) both;
+}
+
+.home-prediction-slide[data-slide="leave-previous"] {
+    animation: prediction-flick-right 180ms cubic-bezier(0.35, 0, 0.8, 0.4) both;
+}
+
+.home-prediction-slide[data-slide="enter-next"] {
+    animation: prediction-settle-from-right 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.home-prediction-slide[data-slide="enter-previous"] {
+    animation: prediction-settle-from-left 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes prediction-flick-left {
+    from {
+        transform: translate3d(0, 0, 0) rotate(0);
+    }
+
+    30% {
+        transform: translate3d(-14%, -4px, 0) rotate(-5deg);
+    }
+
+    to {
+        transform: translate3d(-115%, 18px, 0) rotate(-13deg);
+    }
+}
+
+@keyframes prediction-flick-right {
+    from {
+        transform: translate3d(0, 0, 0) rotate(0);
+    }
+
+    30% {
+        transform: translate3d(14%, -4px, 0) rotate(5deg);
+    }
+
+    to {
+        transform: translate3d(115%, 18px, 0) rotate(13deg);
+    }
+}
+
+@keyframes prediction-settle-from-right {
+    from {
+        transform: translate3d(105%, 12px, 0) rotate(11deg);
+        opacity: 0.7;
+    }
+
+    72% {
+        transform: translate3d(-2%, -2px, 0) rotate(-1.5deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translate3d(0, 0, 0) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes prediction-settle-from-left {
+    from {
+        transform: translate3d(-105%, 12px, 0) rotate(-11deg);
+        opacity: 0.7;
+    }
+
+    72% {
+        transform: translate3d(2%, -2px, 0) rotate(1.5deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translate3d(0, 0, 0) rotate(0);
+        opacity: 1;
+    }
+}
+
+.home-prediction,
+.home-prediction-form {
+    display: grid;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
+.home-prediction-matchup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: var(--spacing-sm);
+    align-items: start;
+    text-align: center;
+}
+
+.home-prediction-team {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    justify-items: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.home-prediction-team img {
+    grid-row: 1;
+    width: clamp(42px, 13vw, 64px);
+    height: clamp(42px, 13vw, 64px);
+    object-fit: contain;
+}
+
+.home-prediction-team > strong {
+    grid-row: 2;
+    line-height: 1.2;
+}
+
+.home-prediction-team > :last-child {
+    grid-row: 3;
+    width: min(100%, 4.5rem);
+    min-width: 0;
+}
+
+.home-prediction-team input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.home-prediction-kickoff {
+    grid-row: span 3;
+    align-self: center;
+    display: grid;
+    gap: var(--spacing-xs);
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.home-prediction-kickoff time {
+    display: grid;
+    gap: 2px;
+}
+
+.home-prediction-kickoff strong {
+    color: var(--color-text-primary);
+    font-size: 0.875rem;
+}
+
+.home-prediction-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-xs);
+}
+
+.home-prediction-navigation > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    min-height: 44px;
+    padding-inline: var(--spacing-sm);
+    font-size: 0.8125rem;
+}
+
+.home-prediction-navigation > button:only-child:last-child {
+    margin-inline-start: auto;
+}
+
+[data-tournament-theme="champions-league"] .home-prediction-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-image: none;
+}
+
+[data-tournament-theme="champions-league"] .home-prediction-card::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgb(5 10 32 / 64%), rgb(5 10 32 / 64%)),
+        url("../assets/uefa_champions_league_starball_01.jpg");
+    background-position: center, center 45%;
+    background-size: cover;
+    filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-prediction-slide[data-slide] {
+        animation: none;
+    }
+}

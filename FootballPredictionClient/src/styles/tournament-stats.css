@@ -1,0 +1,277 @@
+.tournament-stats-dashboard,
+.tournament-stats-card {
+    display: grid;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
+.tournament-stats-dashboard {
+    --stats-exact: var(--color-primary);
+    --stats-correct: #648eec;
+    --stats-missed: var(--color-error);
+    --stats-comparison: #a76ce3;
+}
+
+.tournament-stats-dashboard header p,
+.tournament-period-label,
+.tournament-stats-card p {
+    color: var(--color-text-secondary);
+}
+
+.tournament-periods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.tournament-periods button {
+    min-height: 44px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.tournament-periods button[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.tournament-stats-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--spacing-sm);
+}
+
+.tournament-points-card,
+.tournament-accuracy {
+    justify-items: center;
+    align-content: start;
+    text-align: center;
+}
+
+.tournament-points-card > strong {
+    color: var(--color-primary);
+    font-size: clamp(2.5rem, 9vw, 4rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.tournament-accuracy-visual {
+    display: grid;
+    width: 6rem;
+    aspect-ratio: 1;
+    place-items: center;
+}
+
+.tournament-accuracy-visual > * {
+    grid-area: 1 / 1;
+}
+
+.tournament-accuracy-visual svg {
+    width: 100%;
+    transform: rotate(-90deg);
+}
+
+.tournament-accuracy-visual circle {
+    fill: none;
+    stroke-width: 8;
+}
+
+.tournament-ring-track {
+    stroke: var(--color-border);
+}
+
+.tournament-ring-progress {
+    stroke: var(--color-primary);
+    stroke-linecap: round;
+    stroke-dashoffset: var(--ring-offset);
+    animation: tournament-ring-fill 650ms ease-out both;
+}
+
+@keyframes tournament-ring-fill {
+    from {
+        stroke-dashoffset: 100;
+    }
+}
+
+.tournament-breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.tournament-donut {
+    width: 6rem;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, var(--color-surface) 0 48%, transparent 50%),
+        conic-gradient(
+            var(--stats-exact) 0 var(--exact-stop),
+            var(--stats-correct) var(--exact-stop) var(--correct-stop),
+            var(--stats-missed) var(--correct-stop) 100%
+        );
+    animation: tournament-donut-enter 450ms ease-out both;
+}
+
+@keyframes tournament-donut-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+.tournament-breakdown ul,
+.tournament-prediction-list {
+    display: grid;
+    flex: 1;
+    gap: var(--spacing-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tournament-breakdown li,
+.tournament-prediction-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.tournament-breakdown li::before {
+    content: "";
+    flex: 0 0 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background-color: var(--pick-tone);
+}
+
+.tournament-breakdown li[data-pick-tone="exact"] {
+    --pick-tone: var(--stats-exact);
+}
+
+.tournament-breakdown li[data-pick-tone="correct"] {
+    --pick-tone: var(--stats-correct);
+}
+
+.tournament-breakdown li[data-pick-tone="missed"] {
+    --pick-tone: var(--stats-missed);
+}
+
+.tournament-breakdown li strong {
+    margin-inline-start: auto;
+}
+
+.tournament-compare-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--spacing-sm);
+}
+
+.tournament-compare-controls label {
+    display: grid;
+    gap: var(--spacing-xs);
+    min-width: 0;
+}
+
+.tournament-compare-controls select {
+    max-width: 100%;
+    min-height: 44px;
+    padding-inline: var(--spacing-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background-color: var(--color-surface);
+}
+
+.tournament-form-chart {
+    display: block;
+    width: 100%;
+}
+
+.tournament-form-chart line {
+    stroke: var(--color-border);
+}
+
+.tournament-form-chart polyline {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.tournament-form-first {
+    stroke: var(--color-primary);
+}
+
+.tournament-form-second {
+    stroke: var(--stats-comparison);
+    stroke-dasharray: 6 4;
+}
+
+.tournament-form-labels,
+.tournament-form-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    color: var(--color-text-secondary);
+    font-size: 0.8125rem;
+}
+
+.tournament-form-legend span::before {
+    display: inline-block;
+    width: 1rem;
+    margin-inline-end: var(--spacing-xs);
+    border-top: 3px solid var(--color-primary);
+    vertical-align: middle;
+    content: "";
+}
+
+.tournament-form-legend span[data-series="second"]::before {
+    border-top: 3px dashed var(--stats-comparison);
+}
+
+.tournament-compare-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.tournament-compare-table th,
+.tournament-compare-table td {
+    padding: var(--spacing-xs);
+    border-block-end: 1px solid var(--color-border);
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+
+.tournament-compare-table :is(th, td):not(:first-child) {
+    text-align: end;
+}
+
+.tournament-prediction-list {
+    margin-block-start: var(--spacing-sm);
+}
+
+.tournament-prediction-list li {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block: var(--spacing-xs);
+    border-block-end: 1px solid var(--color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tournament-ring-progress,
+    .tournament-donut {
+        animation: none;
+    }
+}

@@ -1,0 +1,81 @@
+.main-layout[data-tournament-theme="champions-league"] {
+    color-scheme: dark;
+    font-family: "Segoe UI", system-ui, sans-serif;
+
+    --color-background: #070d23;
+    --color-surface: #111a36;
+    --color-surface-secondary: #1a284a;
+    --color-text-primary: #f5f7ff;
+    --color-text-secondary: #bac6e5;
+    --color-border: #344973;
+    --color-primary: #68eee2;
+    --color-primary-hover: #9af9ef;
+    --color-on-primary: #071b2c;
+    --color-success: #83f0b5;
+    --color-warning: #ffd889;
+    --color-error: #ff9aa9;
+    --color-navigation: rgb(9 17 42 / 96%);
+    --shadow-card: 0 12px 28px rgb(3 7 28 / 30%);
+
+    --tournament-background-image:
+        radial-gradient(ellipse at 86% 0%, #124ec2 0%, transparent 42%),
+        radial-gradient(ellipse at 3% 5%, #3426ba 0%, transparent 35%),
+        linear-gradient(155deg, #0c174d 0%, #070d23 54%);
+
+    min-height: 100vh;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    background-image: var(--tournament-background-image);
+    background-repeat: no-repeat;
+}
+
+.tournament-theme-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding-block: var(--spacing-sm) var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tournament-theme-emblem {
+    display: grid;
+    place-items: center;
+    flex: 0 0 56px;
+    min-height: 56px;
+    padding: var(--spacing-sm);
+    background-color: #f5f7ff;
+    border-radius: var(--radius-medium);
+}
+
+.tournament-theme-emblem:has(img[hidden]) {
+    display: none;
+}
+
+.tournament-theme-emblem img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+[data-tournament-theme="champions-league"] h1 {
+    font-weight: 800;
+    letter-spacing: -0.045em;
+}
+
+[data-tournament-theme="champions-league"] .home-queue {
+    background-image: linear-gradient(145deg, #1a2c65, #101a39 72%);
+    border-block-start: 2px solid var(--color-primary);
+}
+
+[data-tournament-theme="champions-league"] .home-standing--you {
+    box-shadow: inset 3px 0 var(--color-primary);
+}
+
+[data-tournament-theme="champions-league"] :focus-visible {
+    outline-color: var(--color-primary);
+}

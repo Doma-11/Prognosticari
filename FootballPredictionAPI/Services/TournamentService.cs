@@ -116,7 +116,8 @@ namespace FootballPredictionAPI.Services
                    StartDate = t.StartDate,
                    EndDate = t.EndDate,
                    CreatedByUserId = t.CreatedByUserId,
-                   ParticipantCount = t.Participants.Count()
+                   ParticipantCount = t.Participants.Count(),
+                   InvitationCode = t.CreatedByUserId == currentUserId ? t.InvitationCode : null
                })
                .FirstOrDefaultAsync();
         }
@@ -266,7 +267,8 @@ namespace FootballPredictionAPI.Services
                 StartDate = tournament.StartDate,
                 EndDate = tournament.EndDate,
                 CreatedByUserId = tournament.CreatedByUserId,
-                ParticipantCount = participantCount
+                ParticipantCount = participantCount,
+                InvitationCode = tournament.InvitationCode
             };
         }
 

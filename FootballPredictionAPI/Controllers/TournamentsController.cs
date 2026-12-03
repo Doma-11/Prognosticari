@@ -36,6 +36,7 @@ namespace FootballPredictionAPI.Controllers
         // POST /api/tournaments
 
         [HttpPost]
+        [Authorize(Roles ="Admin")]
         //[FromBody] tells ASP.NET Core to deserialize the JSON request into CreateTournamentRequestDto
         public async Task<ActionResult<CreatedTournamentResponseDto>> CreateTournament([FromBody] CreateTournamentRequestDto request)
         {

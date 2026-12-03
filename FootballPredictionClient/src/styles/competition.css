@@ -1,0 +1,159 @@
+.competition-page,
+.competition-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
+.competition-header,
+.competition-controls,
+.competition-club {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.competition-header {
+    gap: var(--spacing-md);
+}
+
+.competition-header > img,
+.competition-club img {
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.competition-header > div,
+.competition-club-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.competition-controls {
+    flex-wrap: wrap;
+}
+
+.competition-muted {
+    color: var(--color-text-secondary);
+}
+
+.competition-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.competition-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.competition-table th,
+.competition-table td {
+    padding: var(--spacing-sm);
+    border-bottom: 1px solid var(--color-border);
+    text-align: start;
+}
+
+.competition-table td {
+    text-align: end;
+    white-space: nowrap;
+}
+
+.competition-table th[scope="row"] {
+    font-weight: 500;
+}
+
+.competition-club-table th[scope="row"] {
+    width: clamp(8.5rem, 34vw, 15rem);
+    max-width: clamp(8.5rem, 34vw, 15rem);
+    box-sizing: border-box;
+}
+
+.competition-club-table .competition-club {
+    min-width: 0;
+}
+
+.competition-club-table .competition-club-name {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.competition-rankings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--spacing-md);
+}
+
+.competition-ranking {
+    display: grid;
+    gap: var(--spacing-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.competition-ranking li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding-block: var(--spacing-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.competition-ranking strong {
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+}
+.competition-table-scroll:has(.competition-club-table) {
+    overflow-x: visible;
+}
+
+.competition-club-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.competition-club-table th:first-child {
+    width: 7%;
+}
+
+.competition-club-table thead th:nth-child(2) {
+    width: 33%;
+}
+
+.competition-club-table th[scope="row"] {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+}
+
+.competition-club-table th:not(:nth-child(2)),
+.competition-club-table td {
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .competition-page > .competition-panel:has(.competition-club-table) {
+        padding-inline: var(--spacing-xs);
+    }
+
+    .competition-club-table th,
+    .competition-club-table td {
+        padding-inline: 1px;
+        font-size: clamp(0.625rem, 2.8vw, 0.8125rem);
+    }
+
+    .competition-club-table .competition-club {
+        gap: 3px;
+    }
+
+    .competition-club-table .competition-club img {
+        width: 16px;
+        height: 16px;
+    }
+}

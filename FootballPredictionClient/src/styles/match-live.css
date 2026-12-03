@@ -1,0 +1,25 @@
+.matches-card .matches-status[data-live="true"] {
+    color: #ff657d;
+    animation: matches-live-breathe 2.2s ease-in-out infinite;
+}
+
+:root[data-theme="light"] .matches-card .matches-status[data-live="true"] {
+    color: #b51d3c;
+}
+
+@keyframes matches-live-breathe {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.74;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .matches-card .matches-status[data-live="true"] {
+        animation: none;
+    }
+}

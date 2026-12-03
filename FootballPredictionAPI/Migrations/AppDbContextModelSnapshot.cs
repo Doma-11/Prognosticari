@@ -22,6 +22,51 @@ namespace FootballPredictionAPI.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("FootballPredictionAPI.Models.ActiveTournamentSetting", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("TournamentId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TournamentId");
+
+                    b.ToTable("ActiveTournamentSettings", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ActiveTournamentSettings_SingleRow", "\"Id\" = 1");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1
+                        });
+                });
+
+            modelBuilder.Entity("FootballPredictionAPI.Models.CompetitionSnapshot", b =>
+                {
+                    b.Property<int>("SeasonId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Resource")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Payload")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("SeasonId", "Resource");
+
+                    b.ToTable("CompetitionSnapshots");
+                });
+
             modelBuilder.Entity("FootballPredictionAPI.Models.League", b =>
                 {
                     b.Property<int>("Id")
@@ -303,6 +348,27 @@ namespace FootballPredictionAPI.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("FootballPredictionAPI.Models.ActiveTournamentSetting", b =>
+                {
+                    b.HasOne("FootballPredictionAPI.Models.Tournament", "Tournament")
+                        .WithMany()
+                        .HasForeignKey("TournamentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Tournament");
+                });
+
+            modelBuilder.Entity("FootballPredictionAPI.Models.CompetitionSnapshot", b =>
+                {
+                    b.HasOne("FootballPredictionAPI.Models.Season", "Season")
+                        .WithMany()
+                        .HasForeignKey("SeasonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Season");
                 });
 
             modelBuilder.Entity("FootballPredictionAPI.Models.Match", b =>

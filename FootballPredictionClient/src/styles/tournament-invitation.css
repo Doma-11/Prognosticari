@@ -1,0 +1,51 @@
+.tournament-created-dialog {
+    box-sizing: border-box;
+    width: min(28rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    padding: var(--spacing-lg);
+
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+    overflow-wrap: anywhere;
+}
+
+.tournament-created-dialog::backdrop {
+    background: rgb(0 0 0 / 55%);
+}
+
+.tournament-created-dialog h2 {
+    margin-top: 0;
+}
+
+.tournament-created-dialog dt {
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+}
+
+.tournament-created-dialog dd {
+    margin: 0 0 var(--spacing-sm);
+    font-weight: 600;
+}
+
+.tournament-invitation {
+    display: grid;
+    gap: var(--spacing-xs);
+    margin-block: var(--spacing-md);
+    padding: var(--spacing-md);
+
+    background: var(--color-surface-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+}
+
+.tournament-invitation code {
+    color: var(--color-primary);
+    font-size: clamp(1.25rem, 5vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    overflow-wrap: anywhere;
+    user-select: all;
+}

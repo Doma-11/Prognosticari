@@ -1,0 +1,193 @@
+
+/* ==============================
+   Design tokens — Light theme
+   ============================== */
+
+:root {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+
+    color-scheme: light;
+
+    --color-background: #f2f2f7;
+    --color-surface: #ffffff;
+    --color-surface-secondary: #e9e9ee;
+
+    --color-text-primary: #1c1c1e;
+    --color-text-secondary: #636366;
+
+    --color-border: #d1d1d6;
+
+    --color-primary: #0066cc;
+    --color-primary-hover: #0055aa;
+    --color-on-primary: #ffffff;
+
+    --color-success: #237a3b;
+    --color-warning: #946200;
+    --color-error: #c62828;
+
+    --color-navigation: rgba(255, 255, 255, 0.85);
+
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05);
+
+    --radius-small: 8px;
+    --radius-medium: 12px;
+    --radius-large: 20px;
+    --radius-full: 9999px;
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-xxl: 48px;
+
+    --content-max-width: 1280px;
+    --transition-fast: 150ms ease;
+}
+
+/* ==============================
+   Dark theme
+   ============================== */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-background: #000000;
+    --color-surface: #1c1c1e;
+    --color-surface-secondary: #2c2c2e;
+
+    --color-text-primary: #f5f5f7;
+    --color-text-secondary: #98989d;
+
+    --color-border: #38383a;
+
+    --color-primary: #64aaff;
+    --color-primary-hover: #8bc0ff;
+    --color-on-primary: #081525;
+
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
+    --color-error: #ff6961;
+
+    --color-navigation: rgba(28, 28, 30, 0.85);
+
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ==============================
+   Global reset
+   ============================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+/* ==============================
+   Typography
+   ============================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.125rem;
+}
+
+/* ==============================
+   HTML elements
+   ============================== */
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==============================
+   Accessibility
+   ============================== */
+
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

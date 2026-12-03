@@ -14,7 +14,29 @@ namespace FootballPredictionAPI.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            //TOURNAMENT CONTROL CONFIG
+            modelBuilder.Entity<ActiveTournamentSetting>(entity =>
+            {
+                entity.ToTable("ActiveTournamentSettings", table =>
+                    table.HasCheckConstraint(
+                        "CK_ActiveTournamentSettings_SingleRow",
+                        "\"Id\" = 1"));
 
+                entity.HasKey(setting => setting.Id);
+
+                entity.Property(setting => setting.Id)
+                    .ValueGeneratedNever();
+
+                entity.HasOne(setting => setting.Tournament)
+                    .WithMany()
+                    .HasForeignKey(setting => setting.TournamentId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasData(new ActiveTournamentSetting
+                {
+                    Id = ActiveTournamentSetting.DefaultId
+                });
+            });
 
             //RELATIONSHIP CONFIGURATIONS
 
@@ -150,5 +172,7 @@ namespace FootballPredictionAPI.Data
         public DbSet<Season> Seasons { get; set; } = null!;
         public DbSet<Match> Matches { get; set; } = null!;
         public DbSet<Prediction> Predictions { get; set; } = null!;
+        public DbSet<ActiveTournamentSetting> ActiveTournamentSettings => Set<ActiveTournamentSetting>();
+        public DbSet<CompetitionSnapshot> CompetitionSnapshots =>  Set<CompetitionSnapshot>();
     }
 }

@@ -316,15 +316,19 @@ namespace FootballPredictionAPI.Services
                     DateOnly.FromDateTime(m.MatchDate) >= tournament.StartDate &&
                     DateOnly.FromDateTime(m.MatchDate) <= tournament.EndDate)
                 .OrderBy(m => m.MatchDate)
-                .Select(m => new TournamentMatchDto
+                .Select(match => new TournamentMatchDto
                 {
-                    Id = m.Id,
-                    HomeTeamId = m.HomeTeamId,
-                    AwayTeamId = m.AwayTeamId,
-                    MatchDate = m.MatchDate,
-                    Status = m.Status.ToString(),
-                    HomeTeamScore = m.HomeTeamScore,
-                    AwayTeamScore = m.AwayTeamScore
+                    Id = match.Id,
+                    HomeTeamId = match.HomeTeamId,
+                    HomeTeamName = match.HomeTeam.Name,
+                    HomeTeamLogoUrl = match.HomeTeam.LogoUrl,
+                    AwayTeamId = match.AwayTeamId,
+                    AwayTeamName = match.AwayTeam.Name,
+                    AwayTeamLogoUrl = match.AwayTeam.LogoUrl,
+                    MatchDate = match.MatchDate,
+                    Status = match.Status.ToString(),
+                    HomeTeamScore = match.HomeTeamScore,
+                    AwayTeamScore = match.AwayTeamScore
                 })
                 .ToListAsync();
 

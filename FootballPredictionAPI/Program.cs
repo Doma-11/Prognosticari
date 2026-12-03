@@ -12,6 +12,17 @@ using FootballPredictionAPI.BackgroundServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// CORS CONFIGURATION
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FrontendPolicy", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 // Add services to the container.
 builder.Services.AddDbContextFactory<AppDbContext>(options =>
     options.UseNpgsql(
@@ -22,7 +33,6 @@ builder.Services.AddDbContextFactory<AppDbContext>(options =>
 //registering services
 // DEPENDENCY INJECTION
 //Whenever a class needs IAuthService, create or reuse an AuthService instance for the current request.
-builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 //TOURNAMENT SERVICE
@@ -145,6 +155,7 @@ builder.Services.AddScoped<FootballSyncService>();
 
 //start the background worker
 builder.Services.AddHostedService<FootballSyncBackgroundService>();
+builder.Services.AddHostedService<CompetitionStatsBackgroundService>();
 
 
 var app = builder.Build();
@@ -161,6 +172,10 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseRouting();
+
+app.UseCors("FrontendPolicy");
 
 app.UseAuthentication();
 
