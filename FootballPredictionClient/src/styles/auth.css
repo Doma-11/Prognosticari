@@ -155,46 +155,37 @@
         --color-primary-hover: #c4e1ff;
         --color-on-primary: #161d27;
         --color-error: #ffb4ad;
-        --auth-floor-color: #684821a4;
-        --auth-backdrop: #211e20b9;
-        --auth-image-height: min(36svh, 15rem);
 
-        position: relative;
-        display: grid;
-        align-content: center;
         grid-template-columns: minmax(0, 1fr);
+        align-content: end;
         max-width: none;
         min-height: 100vh;
         min-height: 100svh;
         padding:
-            calc(var(--auth-image-height) + env(safe-area-inset-top, 0px))
+            calc(var(--spacing-md) + env(safe-area-inset-top, 0px))
             var(--spacing-md)
-            calc(var(--spacing-md) + env(safe-area-inset-bottom, 0px));
+            calc(clamp(1.5rem, 7svh, 4rem) + env(safe-area-inset-bottom, 0px));
         color: var(--color-text-primary);
-        background: linear-gradient(
-            to bottom,
-            var(--auth-floor-color) calc(var(--auth-image-height) + 3rem),
-            var(--auth-backdrop) calc(var(--auth-image-height) + 9rem)
-        );
+        background:
+            linear-gradient(
+                to bottom,
+                rgb(18 15 14 / 8%) 0%,
+                rgb(18 15 14 / 20%) 35%,
+                rgb(18 15 14 / 76%) 66%,
+                rgb(18 15 14 / 94%) 100%
+            ),
+            url("../assets/prognosticari.png") center center / cover no-repeat,
+            #171413;
         border: 0;
         border-radius: 0;
         box-shadow: none;
     }
 
     .auth-page::before {
-        position: absolute;
-        inset: env(safe-area-inset-top, 0px) 0 auto;
-        height: var(--auth-image-height);
-        min-height: 0;
-        background: url("../assets/prognosticari.png") center top / contain no-repeat;
-        -webkit-mask-image: linear-gradient(to bottom, #000 94%, transparent);
-        mask-image: linear-gradient(to bottom, #000 94%, transparent);
-        border-radius: 0;
-        pointer-events: none;
+        display: none;
     }
 
     .auth-page .auth-card {
-        position: relative;
         grid-template-columns: minmax(0, 1fr);
         gap: var(--spacing-md);
         width: 100%;
@@ -222,7 +213,7 @@
     }
 
     .auth-form .input-group {
-        background-color: rgb(34 26 20 / 44%);
+        background-color: rgb(28 22 20 / 70%);
         border-radius: var(--radius-medium);
         -webkit-backdrop-filter: blur(4px);
         backdrop-filter: blur(4px);
