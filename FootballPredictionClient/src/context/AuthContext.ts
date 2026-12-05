@@ -1,6 +1,7 @@
 import { createContext } from 'react';
 
 import type {
+    GoogleLoginRequest,
     LoginRequest,
     RegisterRequest,
     UserResponse,
@@ -11,6 +12,7 @@ interface AuthContextValue {
     isAuthenticated: boolean;
     login: (request: LoginRequest) => Promise<void>;
     register: (request: RegisterRequest) => Promise<void>;
+    googleLogin: (request: GoogleLoginRequest) => Promise<void>;
     logout: () => void;
 }
 

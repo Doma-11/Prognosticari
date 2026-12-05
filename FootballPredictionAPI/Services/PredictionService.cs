@@ -250,7 +250,7 @@ namespace FootballPredictionAPI.Services
             //verify that user is a participant in the tournament
             var participant = await _dbContext.TournamentParticipants
                 .AsNoTracking()
-                .FirstOrDefaultAsync(tp => tp.Id == tournamentId && tp.UserId== userId);
+                .FirstOrDefaultAsync(tp => tp.TournamentId == tournamentId && tp.UserId == userId);
 
             if (participant == null)
             {

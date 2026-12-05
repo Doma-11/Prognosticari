@@ -6,7 +6,7 @@ import {
     Settings,
     Trophy,
 } from 'lucide-react';
-import { matchPath, NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 import useAuth from '../hooks/useAuth';
 import '../styles/navigation.css';
@@ -22,25 +22,16 @@ const navigationItems = [
 
 export default function Navbar() {
     const { user } = useAuth();
-    const { pathname } = useLocation();
-
-    const showBrand = !navigationItems.some(({ path }) =>
-        path !== '/' && matchPath({ path, end: false }, pathname),
-    );
 
     return (
         <header className="navbar">
             <div className="navbar-container">
-                {showBrand && (
-                    <NavLink to="/" className="navbar-brand">
-                        {pathname !== '/' && (
-                            <div className="navbar-brand-icon">
-                                <Trophy size={22} aria-hidden="true" />
-                            </div>
-                        )}
-                        <span>Prognosticari</span>
-                    </NavLink>
-                )}
+                <NavLink to="/" end className="navbar-brand">
+                    <span>Prognosticari</span>
+                    <span className="navbar-brand-ball" aria-hidden="true">
+                        ⚽
+                    </span>
+                </NavLink>
 
                 <nav
                     className="navbar-links"

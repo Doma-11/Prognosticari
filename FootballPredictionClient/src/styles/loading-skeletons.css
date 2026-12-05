@@ -1,0 +1,165 @@
+.loading-skeleton {
+    display: grid;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
+.loading-skeleton-panel {
+    display: grid;
+    gap: var(--spacing-md);
+    min-width: 0;
+    padding: var(--spacing-md);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-large);
+}
+
+.loading-skeleton-shape {
+    display: block;
+    min-width: 0;
+    height: 0.875rem;
+    background-color: var(--color-surface-secondary);
+    border-radius: var(--radius-small);
+    animation: loading-skeleton-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.loading-skeleton-shape--label {
+    width: min(45%, 10rem);
+}
+
+.loading-skeleton-shape--value {
+    width: min(100%, 3rem);
+    height: 1.5rem;
+}
+
+.loading-skeleton-shape--crest {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+}
+
+.loading-skeleton-shape--logo {
+    width: 3rem;
+    height: 3rem;
+}
+
+.loading-skeleton-shape--control {
+    width: 5rem;
+    height: 2.5rem;
+}
+
+.loading-skeleton-controls {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.loading-skeleton-table {
+    gap: 0;
+}
+
+.loading-skeleton-table-row {
+    display: grid;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-height: 2.75rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.loading-skeleton-table-row:last-child {
+    border-bottom: 0;
+}
+
+.loading-skeleton-table--clubs .loading-skeleton-table-row {
+    grid-template-columns: 1rem minmax(0, 1fr) repeat(5, minmax(1rem, 2.25rem));
+}
+
+.loading-skeleton-table--players .loading-skeleton-table-row {
+    grid-template-columns: 1.5rem minmax(0, 1fr) minmax(2rem, 4rem);
+}
+
+.loading-skeleton-team {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-width: 0;
+}
+
+.loading-skeleton-team > :last-child {
+    width: 80%;
+}
+
+.loading-skeleton-match {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2rem;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.loading-skeleton-match-teams {
+    display: grid;
+    gap: var(--spacing-sm);
+    min-width: 0;
+}
+
+.loading-skeleton-match .loading-skeleton-shape--label {
+    grid-column: 1 / -1;
+}
+
+.loading-skeleton-match-scores {
+    display: grid;
+    gap: var(--spacing-sm);
+}
+
+.loading-skeleton-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--spacing-md);
+}
+
+.loading-skeleton-chart {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--spacing-sm);
+    height: 7rem;
+}
+
+.loading-skeleton-chart > :nth-child(1) { height: 30%; }
+.loading-skeleton-chart > :nth-child(2) { height: 65%; }
+.loading-skeleton-chart > :nth-child(3) { height: 45%; }
+.loading-skeleton-chart > :nth-child(4) { height: 85%; }
+.loading-skeleton-chart > :nth-child(5) { height: 55%; }
+
+.loading-skeleton-shape--setting {
+    width: min(80%, 15rem);
+    height: 1.25rem;
+}
+
+.loading-skeleton-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* The logo placeholder sits below the Tournament heading during loading. */
+.competition-header:has(+ .loading-skeleton--competition) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@keyframes loading-skeleton-pulse {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-skeleton-shape {
+        animation: none;
+    }
+}

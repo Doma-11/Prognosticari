@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { Link, Navigate } from 'react-router-dom';
@@ -7,63 +7,86 @@ import { getApiErrorMessage } from '../api/apiError';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import ErrorMessage from '../components/ErrorMessage';
+import GoogleSignInButton from '../components/GoogleSignInButton';
 import Input from '../components/Input';
 import useAuth from '../hooks/useAuth';
+import '../styles/auth.css';
+
+const googleEnabled = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim());
+
+type RegistrationMethod = 'password' | 'google';
 
 export default function RegisterPage() {
-    const { isAuthenticated, register } = useAuth();
+    const { isAuthenticated, register, googleLogin } = useAuth();
     const [userName, setUserName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
-    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [pendingMethod, setPendingMethod] = useState<RegistrationMethod | null>(null);
+    const inProgress = useRef(false);
 
-    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-
-        if (isSubmitting) {
+    async function authenticate(
+        method: RegistrationMethod,
+        action: () => Promise<void>
+    ) {
+        if (inProgress.current) {
             return;
         }
 
+        inProgress.current = true;
         setError('');
-        setIsSubmitting(true);
+        setPendingMethod(method);
 
         try {
-            await register({
-                userName: userName.trim(),
-                email: email.trim(),
-                password,
-            });
+            await action();
         } catch (error: unknown) {
             setError(getApiErrorMessage(error));
         } finally {
-            setIsSubmitting(false);
+            inProgress.current = false;
+            setPendingMethod(null);
         }
+    }
+
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        void authenticate('password', () => register({
+            userName: userName.trim(),
+            email: email.trim(),
+            password,
+        }));
+    }
+
+    function handleGoogleCredential(idToken: string) {
+        void authenticate('google', () => googleLogin({ idToken }));
     }
 
     if (isAuthenticated) {
         return <Navigate to="/" replace />;
     }
 
+    const isSubmitting = pendingMethod !== null;
+
     return (
-        <section
-            aria-labelledby="register-heading"
-            style={{ maxWidth: '28rem', margin: 'var(--spacing-xl) auto' }}
-        >
-            <Card padding="large">
-                <h1 id="register-heading">Create an account</h1>
+        <section className="auth-page" aria-labelledby="register-heading">
+            <Card padding="large" className="auth-card">
+                <header className="auth-heading">
+                    <h1 id="register-heading">Create an account</h1>
+                </header>
+
+                {error && <ErrorMessage message={error} />}
 
                 <form
+                    className="auth-form"
+                    aria-labelledby="register-heading"
                     onSubmit={handleSubmit}
-                    style={{ display: 'grid', gap: 'var(--spacing-md)' }}
                 >
-                    {error && <ErrorMessage message={error} />}
-
                     <Input
                         id="register-username"
                         name="userName"
                         label="Username"
+                        placeholder="Username"
                         autoComplete="username"
                         value={userName}
                         onChange={(event) => setUserName(event.target.value)}
@@ -74,6 +97,7 @@ export default function RegisterPage() {
                         id="register-email"
                         name="email"
                         label="Email"
+                        placeholder="Email"
                         type="email"
                         autoComplete="email"
                         value={email}
@@ -81,18 +105,12 @@ export default function RegisterPage() {
                         required
                     />
 
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'minmax(0, 1fr) auto',
-                            alignItems: 'end',
-                            gap: 'var(--spacing-sm)',
-                        }}
-                    >
+                    <div className="auth-password">
                         <Input
                             id="register-password"
                             name="password"
                             label="Password"
+                            placeholder="Password"
                             type={showPassword ? 'text' : 'password'}
                             autoComplete="new-password"
                             value={password}
@@ -100,31 +118,44 @@ export default function RegisterPage() {
                             required
                         />
 
-                        <Button
+                        <button
                             type="button"
-                            variant="secondary"
-                            aria-label={
-                                showPassword ? 'Hide password' : 'Show password'
-                            }
+                            className="auth-password-toggle"
+                            aria-label={showPassword ? 'Hide password' : 'Show password'}
                             aria-controls="register-password"
                             onClick={() => setShowPassword((visible) => !visible)}
                         >
-                            {showPassword ? (
-                                <EyeOff size={18} aria-hidden="true" />
-                            ) : (
-                                <Eye size={18} aria-hidden="true" />
-                            )}
-                        </Button>
+                            {showPassword
+                                ? <EyeOff size={18} aria-hidden="true" />
+                                : <Eye size={18} aria-hidden="true" />}
+                        </button>
                     </div>
 
                     <Button type="submit" disabled={isSubmitting} fullWidth>
-                        {isSubmitting ? 'Creating account…' : 'Create account'}
+                        {pendingMethod === 'password' ? 'Creating account…' : 'Create account'}
                     </Button>
-
-                    <p>
-                        Already have an account? <Link to="/login">Log in</Link>
-                    </p>
                 </form>
+
+                {googleEnabled && (
+                    <div className="auth-google">
+                        <span className="auth-divider">or</span>
+
+                        <GoogleSignInButton
+                            onCredential={handleGoogleCredential}
+                            disabled={isSubmitting}
+                        />
+
+                        {pendingMethod === 'google' && (
+                            <p className="auth-status" role="status">
+                                Signing in with Google…
+                            </p>
+                        )}
+                    </div>
+                )}
+
+                <p className="auth-footer">
+                    Already have an account? <Link to="/login">Log in</Link>
+                </p>
             </Card>
         </section>
     );

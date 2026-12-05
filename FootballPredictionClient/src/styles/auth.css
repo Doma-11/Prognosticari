@@ -1,0 +1,269 @@
+.main-layout:has(.auth-page) > .navbar {
+    display: none;
+}
+
+.main-layout:has(.auth-page) > .main-content {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    padding: var(--spacing-lg);
+}
+
+.auth-page {
+    --auth-field-background: var(--color-surface-secondary);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: 100%;
+    max-width: 72rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+}
+
+.auth-page::before {
+    content: "";
+    min-height: clamp(36rem, 80svh, 42rem);
+    background: url("../assets/prognosticari.png") center 68% / cover no-repeat;
+    border-radius: var(--radius-large) 0 0 var(--radius-large);
+}
+
+.auth-page .auth-card {
+    display: grid;
+    grid-template-columns: minmax(0, 30rem);
+    align-content: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: 0 var(--radius-large) var(--radius-large) 0;
+    box-shadow: none;
+}
+
+.auth-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.auth-footer,
+.auth-status {
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+}
+
+.auth-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+}
+
+.auth-form .input {
+    background-color: var(--auth-field-background);
+    color: var(--color-text-primary);
+    caret-color: var(--color-text-primary);
+}
+
+.auth-form .input::placeholder {
+    color: transparent;
+}
+
+.auth-form .input:is(:autofill, :-webkit-autofill) {
+    box-shadow: 0 0 0 1000px var(--auth-field-background) inset;
+    -webkit-text-fill-color: var(--color-text-primary);
+}
+
+.auth-password {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--spacing-sm);
+}
+
+.auth-password-toggle {
+    display: grid;
+    width: 3rem;
+    min-height: 3rem;
+    place-items: center;
+    background-color: var(--auth-field-background);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+}
+
+.auth-google {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-sm);
+    min-width: 0;
+}
+
+.auth-divider {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-border);
+    content: "";
+}
+
+.auth-footer {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.auth-footer a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+@media (max-width: 720px) {
+    .main-layout:has(.auth-page) > .main-content {
+        display: block;
+        padding: 0;
+    }
+
+    .auth-page {
+        --color-text-primary: #fffcf6;
+        --color-text-secondary: #efe8de;
+        --color-border: rgb(255 242 222 / 58%);
+        --color-primary: #a7d2ff;
+        --color-primary-hover: #c4e1ff;
+        --color-on-primary: #161d27;
+        --color-error: #ffb4ad;
+        --auth-floor-color: #684821a4;
+        --auth-backdrop: #211e20b9;
+        --auth-image-height: min(150vw, 100svh);
+
+        position: relative;
+        display: block;
+        max-width: none;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding:
+            calc(var(--auth-image-height) * 0.9 + var(--spacing-sm))
+            var(--spacing-md)
+            calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
+        color: var(--color-text-primary);
+        background: linear-gradient(
+            to bottom,
+            var(--auth-floor-color) calc(var(--auth-image-height) + 3rem),
+            var(--auth-backdrop) calc(var(--auth-image-height) + 9rem)
+        );
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .auth-page::before {
+        position: absolute;
+        inset: 0 0 auto;
+        height: var(--auth-image-height);
+        min-height: 0;
+        background: url("../assets/prognosticari.png") center top / contain no-repeat;
+        -webkit-mask-image: linear-gradient(to bottom, #000 94%, transparent);
+        mask-image: linear-gradient(to bottom, #000 94%, transparent);
+        border-radius: 0;
+        pointer-events: none;
+    }
+
+    .auth-page .auth-card {
+        position: relative;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--spacing-md);
+        width: 100%;
+        max-width: 27rem;
+        margin-inline: auto;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .auth-form {
+        gap: 10px;
+    }
+
+    .auth-form .input-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .auth-form .input-group {
+        background-color: rgb(34 26 20 / 44%);
+        border-radius: var(--radius-medium);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+    }
+
+    .auth-form .input {
+        min-height: 48px;
+        padding: 10px 14px;
+        background-color: transparent;
+        border-color: var(--color-border);
+        font-size: 1rem;
+    }
+
+    .auth-form .input:is(:autofill, :-webkit-autofill) {
+        -webkit-background-clip: text;
+        background-clip: text;
+        box-shadow: none;
+        -webkit-text-fill-color: var(--color-text-primary);
+    }
+
+    .auth-form .input::placeholder {
+        color: var(--color-text-secondary);
+        opacity: 1;
+    }
+
+    .auth-form .input:focus {
+        border-color: var(--color-primary);
+    }
+
+    .auth-password {
+        position: relative;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .auth-password .input {
+        padding-inline-end: 3rem;
+    }
+
+    .auth-password-toggle {
+        position: absolute;
+        inset-block-start: 1px;
+        inset-inline-end: 1px;
+        width: 3rem;
+        min-height: 46px;
+        background: transparent;
+        border: 0;
+    }
+
+    .auth-form button[type="submit"] {
+        min-height: 50px;
+    }
+}

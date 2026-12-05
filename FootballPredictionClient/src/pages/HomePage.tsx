@@ -49,7 +49,6 @@ type LoadState<T> =
     | { status: 'ready'; data: T };
 
 type Direction = 'next' | 'previous';
-
 type Slide =
     | 'idle'
     | 'leave-next'
@@ -653,7 +652,6 @@ export default function HomePage() {
                 <SignedInHome key={user.id} userId={user.id} />
             ) : (
                 <Card padding="large" className="home-panel">
-                    <h1>Prognosticari</h1>
                     <p className="home-muted">
                         Predict football scores and compete with friends.
                     </p>

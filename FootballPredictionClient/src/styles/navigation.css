@@ -1,12 +1,8 @@
 .navbar {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 100;
 
-    background-color: var(--color-navigation);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--color-border);
+    background: transparent;
 }
 
 .navbar-container {
@@ -17,35 +13,37 @@
     gap: 0 var(--spacing-lg);
 
     max-width: var(--content-max-width);
-    min-height: 76px;
+    min-height: 56px;
     margin: 0 auto;
-    padding: var(--spacing-sm) var(--spacing-lg);
+    padding: var(--spacing-xs) var(--spacing-lg);
 }
 
 .navbar-brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: 6px;
     min-height: 44px;
 
-    color: var(--color-text-primary);
+    color: #000;
     font-size: 1.125rem;
     font-weight: 700;
     letter-spacing: -0.04em;
+    text-decoration: none;
     white-space: nowrap;
 }
 
-.navbar-brand-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
+:root[data-theme="dark"] .navbar-brand {
+    color: #fff;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 65%);
+}
 
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
-    border-radius: var(--radius-medium);
+.navbar-brand-ball {
+    flex-shrink: 0;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-size: 1.15em;
+    line-height: 1;
+    letter-spacing: normal;
+    text-shadow: none;
 }
 
 .navbar-links {
@@ -141,24 +139,10 @@
 }
 
 @media (max-width: 1100px) {
-    .navbar {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-    }
-
     .navbar-container {
         width: 100%;
-        min-height: 68px;
         column-gap: var(--spacing-sm);
-        padding: var(--spacing-sm) var(--spacing-md);
-    }
-
-    .navbar-brand {
-        min-width: 0;
-    }
-
-    .navbar-account {
-        flex-basis: 100%;
+        padding-inline: var(--spacing-md);
     }
 
     .navbar-links {
@@ -167,7 +151,6 @@
         width: 100%;
 
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 0;
         padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px));
 
@@ -207,25 +190,5 @@
 
     .navbar-brand {
         font-size: 1rem;
-    }
-
-    .navbar-brand-icon {
-        display: none;
-    }
-
-    .navbar-brand span {
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-}
-
-@media (max-width: 1100px) {
-    .navbar:not(:has(.navbar-brand, .navbar-account)) {
-        border-bottom: 0;
-    }
-
-    .navbar-container:not(:has(.navbar-brand, .navbar-account)) {
-        min-height: 0;
-        padding-block: 0;
     }
 }
