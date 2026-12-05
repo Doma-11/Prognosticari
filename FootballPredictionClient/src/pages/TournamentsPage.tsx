@@ -292,14 +292,9 @@ export default function TournamentsPage() {
                 {data?.competitionLogo && (
                     <img src={data.competitionLogo} alt="" width={48} height={48} />
                 )}
-                <div>
-                    <h1 id="competition-heading">{data?.competitionName || 'Tournament'}</h1>
-                    {data && (
-                        <p className="competition-muted">
-                            {data.seasonName} · {data.tournamentName}
-                        </p>
-                    )}
-                </div>
+                <h1 id="competition-heading" title={data?.tournamentName}>
+                    {data?.tournamentName || 'Tournament'}
+                </h1>
             </header>
 
             {state.status === 'loading' && (
