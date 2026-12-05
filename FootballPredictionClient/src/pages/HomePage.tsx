@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link, useOutletContext } from 'react-router-dom';
 
 import { getApiErrorMessage } from '../api/apiError';
+import { competitionApi } from '../api/competitionApi';
 import { predictionApi } from '../api/predictionApi';
 import { tournamentApi } from '../api/tournamentApi';
 import Card from '../components/Card';
@@ -17,11 +18,13 @@ import type {
     TournamentResponse,
 } from '../types/tournament';
 import '../styles/home.css';
+import '../styles/competition.css';
 import '../styles/home-loading.css';
 import '../styles/home-prediction.css';
 import '../styles/home-standings.css';
 
 const slideDurationMs = 180;
+const showPredictionNavigation = false;
 
 const shortDayFormatter = new Intl.DateTimeFormat(undefined, {
     weekday: 'short',
@@ -289,8 +292,16 @@ function PredictionQueue({
                                 initialPrediction={picksByMatch.get(visibleMatch.id)}
                                 onSaved={handleSaved}
                                 onAutoSaved={handleAutoSaved}
-                                onPrevious={previous ? () => moveTo(previous.id, 'previous') : undefined}
-                                onSkip={next ? () => moveTo(next.id, 'next') : undefined}
+                                onPrevious={
+                                    showPredictionNavigation && previous
+                                        ? () => moveTo(previous.id, 'previous')
+                                        : undefined
+                                }
+                                onSkip={
+                                    showPredictionNavigation && next
+                                        ? () => moveTo(next.id, 'next')
+                                        : undefined
+                                }
                             />
                         </Card>
                     )}
@@ -461,6 +472,13 @@ function HomeMatchday({
     tournament: TournamentResponse;
     userId: number;
 }) {
+    const competition = useHomeData(tournament.id, competitionApi.getActive);
+    const competitionData = competition.state.status === 'ready'
+        ? competition.state.data
+        : null;
+    const logo = competitionData?.tournamentId === tournament.id
+        ? competitionData.competitionLogo
+        : null;
     const fixtures = useHomeData(tournament.id, loadFixturesAndPicks);
     const standings = useHomeData(tournament.id, tournamentApi.getParticipants);
     const [savedPicks, setSavedPicks] = useState<PredictionResponse[]>([]);
@@ -508,7 +526,10 @@ function HomeMatchday({
 
     return (
         <div className="home-matchday">
-            <h1>{tournament.name}</h1>
+            <header className="competition-header">
+                {logo && <img src={logo} alt="" width={48} height={48} />}
+                <h1 title={tournament.name}>{tournament.name}</h1>
+            </header>
 
             <div className="home-dashboard-grid">
                 {fixtures.state.status === 'loading' && (

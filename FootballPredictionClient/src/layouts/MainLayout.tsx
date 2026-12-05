@@ -116,9 +116,11 @@ function AppShell({ userId }: { userId: number | undefined }) {
               )
             : undefined;
 
-    const showThemeBanner = !routesWithoutThemeBanner.some((path) =>
-        matchPath({ path, end: false }, pathname)
-    );
+    const showThemeBanner =
+        pathname !== '/' &&
+        !routesWithoutThemeBanner.some((path) =>
+            matchPath({ path, end: false }, pathname)
+        );
 
     const outletContext: ActiveTournamentOutletContext = {
         activeTournamentState,
