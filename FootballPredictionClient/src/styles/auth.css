@@ -136,6 +136,12 @@
 }
 
 @media (max-width: 720px) {
+    body:has(.auth-page),
+    #root:has(.auth-page),
+    .main-layout:has(.auth-page) {
+        min-height: 100svh;
+    }
+
     .main-layout:has(.auth-page) > .main-content {
         display: block;
         padding: 0;
@@ -151,17 +157,19 @@
         --color-error: #ffb4ad;
         --auth-floor-color: #684821a4;
         --auth-backdrop: #211e20b9;
-        --auth-image-height: min(150vw, 100svh);
+        --auth-image-height: min(36svh, 15rem);
 
         position: relative;
-        display: block;
+        display: grid;
+        align-content: center;
+        grid-template-columns: minmax(0, 1fr);
         max-width: none;
         min-height: 100vh;
         min-height: 100svh;
         padding:
-            calc(var(--auth-image-height) * 0.9 + var(--spacing-sm))
+            calc(var(--auth-image-height) + env(safe-area-inset-top, 0px))
             var(--spacing-md)
-            calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
+            calc(var(--spacing-md) + env(safe-area-inset-bottom, 0px));
         color: var(--color-text-primary);
         background: linear-gradient(
             to bottom,
@@ -175,7 +183,7 @@
 
     .auth-page::before {
         position: absolute;
-        inset: 0 0 auto;
+        inset: env(safe-area-inset-top, 0px) 0 auto;
         height: var(--auth-image-height);
         min-height: 0;
         background: url("../assets/prognosticari.png") center top / contain no-repeat;
