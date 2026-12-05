@@ -40,6 +40,10 @@ export default function RegisterPage() {
 
         try {
             await action();
+
+            if (method === 'password') {
+                window.dispatchEvent(new Event('prognosticari:registration-complete'));
+            }
         } catch (error: unknown) {
             setError(getApiErrorMessage(error));
         } finally {

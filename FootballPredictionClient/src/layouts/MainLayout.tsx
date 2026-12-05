@@ -7,6 +7,7 @@ import {
 } from '../api/activeTournamentApi';
 import type { ActiveTournament } from '../api/activeTournamentApi';
 import { getApiErrorMessage } from '../api/apiError';
+import InstallPrompt from '../components/InstallPrompt';
 import Navbar from '../components/NavBar';
 import {
     getTournamentTheme,
@@ -144,5 +145,10 @@ function AppShell({ userId }: { userId: number | undefined }) {
 export default function MainLayout() {
     const { user } = useAuth();
 
-    return <AppShell key={user?.id ?? 'guest'} userId={user?.id} />;
+    return (
+        <>
+            <AppShell key={user?.id ?? 'guest'} userId={user?.id} />
+            <InstallPrompt signedIn={Boolean(user)} />
+        </>
+    );
 }
