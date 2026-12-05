@@ -6,6 +6,7 @@ import { SESSION_REJECTED_EVENT } from '../api/authEvents';
 import { authStorage } from '../api/authStorage';
 import type {
     AuthResponse,
+    GoogleLoginRequest,
     LoginRequest,
     RegisterRequest,
 } from '../types/auth';
@@ -72,16 +73,21 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         return () => window.clearTimeout(timeoutId);
     }, [session, logout]);
 
-    async function login(request: LoginRequest): Promise<void> {
-        const auth = await authApi.login(request);
+    function saveSession(auth: AuthResponse) {
         authStorage.save(auth);
         setSession(auth);
     }
 
+    async function login(request: LoginRequest): Promise<void> {
+        saveSession(await authApi.login(request));
+    }
+
     async function register(request: RegisterRequest): Promise<void> {
-        const auth = await authApi.register(request);
-        authStorage.save(auth);
-        setSession(auth);
+        saveSession(await authApi.register(request));
+    }
+
+    async function googleLogin(request: GoogleLoginRequest): Promise<void> {
+        saveSession(await authApi.googleLogin(request));
     }
 
     return (
@@ -91,6 +97,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
                 isAuthenticated: session !== null,
                 login,
                 register,
+                googleLogin,
                 logout,
             }}
         >

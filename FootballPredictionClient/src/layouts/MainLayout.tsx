@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { matchPath, Outlet, useLocation } from 'react-router-dom';
 
 import {
     ACTIVE_TOURNAMENT_CHANGED,
@@ -27,7 +27,16 @@ export interface ActiveTournamentOutletContext {
     retryActiveTournament: () => void;
 }
 
+const routesWithoutThemeBanner = [
+    '/tournaments',
+    '/fixtures',
+    '/leaderboards',
+    '/stats',
+    '/settings',
+];
+
 function AppShell({ userId }: { userId: number | undefined }) {
+    const { pathname } = useLocation();
     const { preference } = useTheme();
     const [activeTournamentState, setActiveTournamentState] =
         useState<ActiveTournamentState>(
@@ -107,6 +116,10 @@ function AppShell({ userId }: { userId: number | undefined }) {
               )
             : undefined;
 
+    const showThemeBanner = !routesWithoutThemeBanner.some((path) =>
+        matchPath({ path, end: false }, pathname)
+    );
+
     const outletContext: ActiveTournamentOutletContext = {
         activeTournamentState,
         retryActiveTournament,
@@ -117,7 +130,9 @@ function AppShell({ userId }: { userId: number | undefined }) {
             <Navbar />
 
             <main className="main-content">
-                {theme && <TournamentThemeBanner key={theme.key} theme={theme} />}
+                {theme && showThemeBanner && (
+                    <TournamentThemeBanner key={theme.key} theme={theme} />
+                )}
                 <Outlet context={outletContext} />
             </main>
         </div>

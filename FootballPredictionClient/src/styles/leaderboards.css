@@ -29,6 +29,7 @@
     display: flex;
     align-items: center;
     min-height: 44px;
+    font-weight: 400;
 }
 
 .leaderboard-table tbody td:last-child {
@@ -52,5 +53,8 @@
 .leaderboard-table .leaderboard-current-user th[scope="row"] a,
 .leaderboard-table .leaderboard-current-user td:last-child {
     color: var(--color-primary);
-    font-weight: 800;
+}
+
+.leaderboard-table .leaderboard-current-user th[scope="row"] a {
+    font-weight: 700;
 }
