@@ -32,6 +32,8 @@ type LoadState<T> =
     | { status: 'error'; message: string }
     | { status: 'ready'; data: T };
 
+const avatarColors = ['#4359a6', '#803d79', '#28644f', '#8a492d', '#3d617f', '#734631'];
+
 const tablePeriods = [
     { value: 'day', label: 'Today' },
     { value: 'week', label: 'Week' },
@@ -291,7 +293,7 @@ function TournamentLeaderboard({
                         <table className="leaderboard-table" aria-label="Tournament standings">
                             <thead>
                                 <tr>
-                                    <th scope="col">Rank</th>
+                                    <th scope="col" aria-label="Rank">#</th>
                                     <th scope="col">Player</th>
                                     {isFiltered && <th scope="col">Exact picks</th>}
                                     <th scope="col">Points</th>
@@ -301,6 +303,8 @@ function TournamentLeaderboard({
                             <tbody>
                                 {rows.map(({ player, points, exact, rank: position }) => {
                                     const isViewer = player.userId === viewerId;
+                                    const initial = Array.from(player.userName.trim())[0]?.toLocaleUpperCase() ?? '?';
+                                    const backgroundColor = avatarColors[player.userId % avatarColors.length];
 
                                     return (
                                         <tr
@@ -310,7 +314,16 @@ function TournamentLeaderboard({
                                             <td>{position}</td>
                                             <th scope="row">
                                                 <Link to={`${standingsUrl(tablePeriod)}&player=${player.userId}`}>
-                                                    {player.userName}{isViewer && ' (you)'}
+                                                    <span
+                                                        className="leaderboard-avatar"
+                                                        style={{ backgroundColor }}
+                                                        aria-hidden="true"
+                                                    >
+                                                        {initial}
+                                                    </span>
+                                                    <span className="leaderboard-player-name">
+                                                        {player.userName}
+                                                    </span>
                                                 </Link>
                                             </th>
                                             {isFiltered && <td>{exact}</td>}

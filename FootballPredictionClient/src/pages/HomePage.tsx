@@ -52,6 +52,7 @@ type LoadState<T> =
     | { status: 'ready'; data: T };
 
 type Direction = 'next' | 'previous';
+
 type Slide =
     | 'idle'
     | 'leave-next'
@@ -176,12 +177,14 @@ function HomeSkeleton({
 
 function PredictionQueue({
     tournamentId,
+    competitionName,
     matches,
     upcoming,
     picksByMatch,
     onSaved,
 }: {
     tournamentId: number;
+    competitionName: string | null;
     matches: TournamentMatch[];
     upcoming: TournamentMatch[];
     picksByMatch: ReadonlyMap<number, PredictionResponse>;
@@ -209,6 +212,17 @@ function PredictionQueue({
     const index = pending.findIndex((match) => match.id === selectedMatch?.id);
     const previous = index > 0 ? pending[index - 1] : undefined;
     const next = index >= 0 ? pending[index + 1] : undefined;
+
+    const competition = competitionName?.trim().toLowerCase();
+    const cardTheme = competition === 'premier league'
+        ? 'premier-league'
+        : competition === 'uefa champions league' || competition === 'champions league'
+            ? 'champions-league'
+            : undefined;
+    const leagueLabel = cardTheme === 'champions-league'
+        ? 'Champions League'
+        : competitionName;
+
     const isLeaving = slide === 'leave-next' || slide === 'leave-previous';
 
     const previewIsReady =
@@ -270,19 +284,29 @@ function PredictionQueue({
         <div className="home-prediction-slot" ref={queueRegion} tabIndex={-1}>
             <span className="home-sr-only" role="status">{announcement}</span>
 
+            {visibleMatch && (
+                <div className="home-section-heading">
+                    <h2>Next prediction</h2>
+
+                    {pending.length > 0 && (
+                        <span className="home-pick-count">
+                            {pending.length} {pending.length === 1 ? 'pick' : 'picks'} left
+                        </span>
+                    )}
+                </div>
+            )}
+
             <div className="home-prediction-carousel">
                 <div className="home-prediction-slide" data-slide={slide} inert={isLeaving}>
                     {visibleMatch && (
-                        <Card padding="large" className="home-panel home-queue home-prediction-card">
-                            <div className="home-section-heading">
-                                <h2>Next prediction</h2>
-
-                                {pending.length > 0 && (
-                                    <span className="home-pick-count">
-                                        {pending.length} {pending.length === 1 ? 'pick' : 'picks'} left
-                                    </span>
-                                )}
-                            </div>
+                        <Card
+                            padding="large"
+                            className="home-panel home-queue home-prediction-card"
+                            data-competition={cardTheme}
+                        >
+                            {leagueLabel && (
+                                <p className="home-prediction-competition">{leagueLabel}</p>
+                            )}
 
                             <FixturePrediction
                                 key={visibleMatch.id}
@@ -476,9 +500,11 @@ function HomeMatchday({
     const competitionData = competition.state.status === 'ready'
         ? competition.state.data
         : null;
-    const logo = competitionData?.tournamentId === tournament.id
-        ? competitionData.competitionLogo
+    const currentCompetition = competitionData?.tournamentId === tournament.id
+        ? competitionData
         : null;
+    const logo = currentCompetition?.competitionLogo;
+
     const fixtures = useHomeData(tournament.id, loadFixturesAndPicks);
     const standings = useHomeData(tournament.id, tournamentApi.getParticipants);
     const [savedPicks, setSavedPicks] = useState<PredictionResponse[]>([]);
@@ -546,6 +572,7 @@ function HomeMatchday({
                 {matchData && (
                     <PredictionQueue
                         tournamentId={tournament.id}
+                        competitionName={currentCompetition?.competitionName ?? null}
                         matches={matchData.matches}
                         upcoming={upcoming}
                         picksByMatch={picksByMatch}

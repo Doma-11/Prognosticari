@@ -13,6 +13,7 @@ import type {
 import Button from './Button';
 import ErrorMessage from './ErrorMessage';
 import Input from './Input';
+import MatchForm from './MatchForm';
 
 interface FixturePredictionProps {
     tournamentId: number;
@@ -328,31 +329,46 @@ export default function FixturePrediction({
                     aria-label={`Predict ${match.homeTeamName} vs ${match.awayTeamName}`}
                 >
                     {isHome ? (
-                        <div className="home-prediction-matchup">
-                            <div className="home-prediction-team">
-                                {match.homeTeamLogoUrl && (
-                                    <img src={match.homeTeamLogoUrl} alt="" />
-                                )}
-                                <strong>{match.homeTeamName}</strong>
+                        <>
+                            <div className="home-prediction-matchup">
+                                <div className="home-prediction-team">
+                                    {match.homeTeamLogoUrl && (
+                                        <img src={match.homeTeamLogoUrl} alt="" />
+                                    )}
+                                    <strong>{match.homeTeamName}</strong>
+                                </div>
+
+                                <div className="home-prediction-kickoff">
+                                    <time dateTime={match.matchDate}>
+                                        <span>{dateFormatter.format(kickoff)}</span>
+                                        <strong>{timeFormatter.format(kickoff)}</strong>
+                                    </time>
+                                    <span>VS</span>
+                                </div>
+
+                                <div className="home-prediction-team">
+                                    {match.awayTeamLogoUrl && (
+                                        <img src={match.awayTeamLogoUrl} alt="" />
+                                    )}
+                                    <strong>{match.awayTeamName}</strong>
+                                </div>
+                            </div>
+
+                            <MatchForm
+                                key={`${tournamentId}:${match.id}`}
+                                tournamentId={tournamentId}
+                                matchId={match.id}
+                                homeTeamName={match.homeTeamName}
+                                awayTeamName={match.awayTeamName}
+                            />
+
+                            <hr className="home-prediction-divider" />
+
+                            <div className="home-prediction-score-inputs">
                                 {homeInput}
-                            </div>
-
-                            <div className="home-prediction-kickoff">
-                                <time dateTime={match.matchDate}>
-                                    <span>{dateFormatter.format(kickoff)}</span>
-                                    <strong>{timeFormatter.format(kickoff)}</strong>
-                                </time>
-                                <span>VS</span>
-                            </div>
-
-                            <div className="home-prediction-team">
-                                {match.awayTeamLogoUrl && (
-                                    <img src={match.awayTeamLogoUrl} alt="" />
-                                )}
-                                <strong>{match.awayTeamName}</strong>
                                 {awayInput}
                             </div>
-                        </div>
+                        </>
                     ) : (
                         <div className="fixture-prediction-inputs">
                             {homeInput}
