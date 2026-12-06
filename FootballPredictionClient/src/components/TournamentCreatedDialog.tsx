@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 import Button from './Button';
-import '../styles/tournament-invitation.css';
+import TournamentInvite from './TournamentInvite';
 
 interface TournamentCreatedDialogProps {
     name: string;
@@ -56,10 +56,7 @@ export default function TournamentCreatedDialog({
                 </dd>
             </dl>
 
-            <div className="tournament-invitation">
-                <strong>Invitation code</strong>
-                <code>{invitationCode}</code>
-            </div>
+            <TournamentInvite name={name} code={invitationCode} />
 
             <form method="dialog">
                 <Button type="submit" fullWidth>Done</Button>

@@ -1,0 +1,43 @@
+.points-calendar {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 2px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.points-calendar caption {
+    padding-block-end: var(--spacing-sm);
+    color: var(--color-text-secondary);
+    text-align: start;
+}
+
+.points-calendar th,
+.points-calendar td {
+    padding: var(--spacing-xs) 0;
+    font-size: clamp(0.625rem, 2.75vw, 0.875rem);
+}
+
+.points-calendar td:has(time) {
+    background: var(--color-surface-secondary);
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+}
+
+.points-calendar td:has([aria-current="date"]) {
+    border-color: var(--color-primary);
+}
+
+.points-calendar td > * {
+    display: block;
+}
+
+.points-calendar td > span {
+    color: var(--color-text-secondary);
+}
+
+.points-calendar td[data-scored="true"] > strong {
+    color: var(--color-primary);
+    white-space: nowrap;
+}

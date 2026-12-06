@@ -49,3 +49,9 @@
     overflow-wrap: anywhere;
     user-select: all;
 }
+
+.tournament-invitation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}

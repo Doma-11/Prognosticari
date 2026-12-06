@@ -17,6 +17,7 @@ import Card from './Card';
 import ComparisonPlayerPicker from './ComparisonPlayerPicker';
 import ErrorMessage from './ErrorMessage';
 import LoadingSpinner from './LoadingSpinner';
+import PointsCalendar from './PointsCalendar';
 import TournamentForm from './TournamentForm';
 import '../styles/home-result-rows.css';
 import '../styles/tournament-stats.css';
@@ -477,6 +478,8 @@ function DashboardContent({
                     total={stats.scored}
                 />
             </div>
+
+            <PointsCalendar matches={data.matches} predictions={data.predictions} now={now} />
 
             <TournamentForm
                 tournamentId={tournamentId}

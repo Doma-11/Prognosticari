@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 
@@ -81,6 +81,39 @@ function JoinTournamentCard() {
     );
 }
 
+function InstallCard() {
+    const [installed, setInstalled] = useState(() =>
+        window.matchMedia('(display-mode: standalone)').matches ||
+        (navigator as Navigator & { standalone?: boolean }).standalone === true
+    );
+
+    useEffect(() => {
+        function onInstalled() {
+            setInstalled(true);
+        }
+
+        window.addEventListener('appinstalled', onInstalled);
+        return () => window.removeEventListener('appinstalled', onInstalled);
+    }, []);
+
+    return (
+        <Card padding="large" className="settings-card">
+            <h2>Home screen</h2>
+            {installed ? (
+                <p>Prognosticari is installed.</p>
+            ) : (
+                <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={() => window.dispatchEvent(new Event('prognosticari:open-install'))}
+                >
+                    Install Prognosticari
+                </Button>
+            )}
+        </Card>
+    );
+}
+
 export default function SettingsPage() {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
@@ -129,6 +162,7 @@ export default function SettingsPage() {
                     </Card>
 
                     <JoinTournamentCard key={user.id} />
+                    <InstallCard />
                 </>
             )}
 

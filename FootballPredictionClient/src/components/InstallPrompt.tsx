@@ -8,7 +8,7 @@ interface InstallEvent extends Event {
 }
 
 export default function InstallPrompt({ signedIn }: { signedIn: boolean }) {
-    const [registered, setRegistered] = useState(false);
+    const [source, setSource] = useState<'registration' | 'settings' | null>(null);
     const [installEvent, setInstallEvent] = useState<InstallEvent | null>(null);
     const [installed, setInstalled] = useState(() =>
         window.matchMedia('(display-mode: standalone)').matches ||
@@ -23,21 +23,28 @@ export default function InstallPrompt({ signedIn }: { signedIn: boolean }) {
 
         function onInstalled() {
             setInstalled(true);
+            setSource(null);
             setInstallEvent(null);
         }
 
         function onRegistrationComplete() {
-            setRegistered(true);
+            setSource('registration');
+        }
+
+        function onSettingsRequest() {
+            setSource('settings');
         }
 
         window.addEventListener('beforeinstallprompt', onInstallAvailable);
         window.addEventListener('appinstalled', onInstalled);
         window.addEventListener('prognosticari:registration-complete', onRegistrationComplete);
+        window.addEventListener('prognosticari:open-install', onSettingsRequest);
 
         return () => {
             window.removeEventListener('beforeinstallprompt', onInstallAvailable);
             window.removeEventListener('appinstalled', onInstalled);
             window.removeEventListener('prognosticari:registration-complete', onRegistrationComplete);
+            window.removeEventListener('prognosticari:open-install', onSettingsRequest);
         };
     }, []);
 
@@ -55,7 +62,7 @@ export default function InstallPrompt({ signedIn }: { signedIn: boolean }) {
         }
     }
 
-    if (!signedIn || !registered || installed) {
+    if (!signedIn || source === null || (installed && source === 'registration')) {
         return null;
     }
 
@@ -63,7 +70,9 @@ export default function InstallPrompt({ signedIn }: { signedIn: boolean }) {
         <aside className="install-prompt" aria-label="Install Prognosticari">
             <strong>Install Prognosticari</strong>
 
-            {installEvent ? (
+            {installed ? (
+                <p>Prognosticari is installed.</p>
+            ) : installEvent ? (
                 <Button type="button" onClick={() => void install()}>
                     Install
                 </Button>
@@ -74,7 +83,7 @@ export default function InstallPrompt({ signedIn }: { signedIn: boolean }) {
                 </p>
             )}
 
-            <button type="button" onClick={() => setRegistered(false)}>
+            <button type="button" onClick={() => setSource(null)}>
                 Not now
             </button>
         </aside>

@@ -10,7 +10,7 @@ import Button from './Button';
 import Card from './Card';
 import ErrorMessage from './ErrorMessage';
 import Input from './Input';
-import '../styles/tournament-invitation.css';
+import TournamentInvite from './TournamentInvite';
 
 interface TournamentActionsProps {
     tournament: TournamentResponse;
@@ -119,10 +119,7 @@ export default function TournamentActions({
             <h2>Edit tournament</h2>
 
             {tournament.invitationCode && (
-                <div className="tournament-invitation">
-                    <strong>Invitation code</strong>
-                    <code>{tournament.invitationCode}</code>
-                </div>
+                <TournamentInvite name={tournament.name} code={tournament.invitationCode} />
             )}
 
             <form
