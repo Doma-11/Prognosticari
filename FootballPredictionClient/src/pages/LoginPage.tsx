@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { Link, Navigate } from 'react-router-dom';
@@ -7,62 +7,81 @@ import { getApiErrorMessage } from '../api/apiError';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import ErrorMessage from '../components/ErrorMessage';
-import GoogleSignIn from '../components/GoogleSignIn';
+import GoogleSignInButton from '../components/GoogleSignInButton';
 import Input from '../components/Input';
 import useAuth from '../hooks/useAuth';
+import '../styles/auth.css';
+
+const googleEnabled = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim());
+
+type LoginMethod = 'password' | 'google';
 
 export default function LoginPage() {
-    const { isAuthenticated, login } = useAuth();
+    const { isAuthenticated, login, googleLogin } = useAuth();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
-    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [pendingMethod, setPendingMethod] = useState<LoginMethod | null>(null);
+    const inProgress = useRef(false);
 
-    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-
-        if (isSubmitting) {
+    async function authenticate(method: LoginMethod, action: () => Promise<void>) {
+        if (inProgress.current) {
             return;
         }
 
+        inProgress.current = true;
         setError('');
-        setIsSubmitting(true);
+        setPendingMethod(method);
 
         try {
-            await login({
-                email: email.trim(),
-                password,
-            });
+            await action();
         } catch (error: unknown) {
             setError(getApiErrorMessage(error));
         } finally {
-            setIsSubmitting(false);
+            inProgress.current = false;
+            setPendingMethod(null);
         }
+    }
+
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        void authenticate('password', () => login({
+            email: email.trim(),
+            password,
+        }));
+    }
+
+    function handleGoogleCredential(idToken: string) {
+        void authenticate('google', () => googleLogin({ idToken }));
     }
 
     if (isAuthenticated) {
         return <Navigate to="/" replace />;
     }
 
+    const isSubmitting = pendingMethod !== null;
+
     return (
-        <section
-            aria-labelledby="login-heading"
-            style={{ maxWidth: '28rem', margin: 'var(--spacing-xl) auto' }}
-        >
-            <Card padding="large">
-                <h1 id="login-heading">Log in</h1>
+        <section className="auth-page" aria-labelledby="login-heading">
+            <Card padding="large" className="auth-card">
+                <header className="auth-heading">
+                    <h1 id="login-heading">Log in</h1>
+                </header>
+
+                {error && <ErrorMessage message={error} />}
 
                 <form
+                    className="auth-form"
+                    aria-labelledby="login-heading"
                     onSubmit={handleSubmit}
-                    style={{ display: 'grid', gap: 'var(--spacing-md)' }}
                 >
-                    {error && <ErrorMessage message={error} />}
-
                     <Input
                         id="login-email"
                         name="email"
                         label="Email"
+                        placeholder="Email"
                         type="email"
                         autoComplete="username"
                         value={email}
@@ -70,18 +89,12 @@ export default function LoginPage() {
                         required
                     />
 
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'minmax(0, 1fr) auto',
-                            alignItems: 'end',
-                            gap: 'var(--spacing-sm)',
-                        }}
-                    >
+                    <div className="auth-password">
                         <Input
                             id="login-password"
                             name="password"
                             label="Password"
+                            placeholder="Password"
                             type={showPassword ? 'text' : 'password'}
                             autoComplete="current-password"
                             value={password}
@@ -89,36 +102,44 @@ export default function LoginPage() {
                             required
                         />
 
-                        <Button
+                        <button
                             type="button"
-                            variant="secondary"
-                            aria-label={
-                                showPassword ? 'Hide password' : 'Show password'
-                            }
+                            className="auth-password-toggle"
+                            aria-label={showPassword ? 'Hide password' : 'Show password'}
                             aria-controls="login-password"
                             onClick={() => setShowPassword((visible) => !visible)}
                         >
-                            {showPassword ? (
-                                <EyeOff size={18} aria-hidden="true" />
-                            ) : (
-                                <Eye size={18} aria-hidden="true" />
-                            )}
-                        </Button>
+                            {showPassword
+                                ? <EyeOff size={18} aria-hidden="true" />
+                                : <Eye size={18} aria-hidden="true" />}
+                        </button>
                     </div>
 
                     <Button type="submit" disabled={isSubmitting} fullWidth>
-                        {isSubmitting ? 'Logging in…' : 'Log in'}
+                        {pendingMethod === 'password' ? 'Logging in…' : 'Log in'}
                     </Button>
-
-                    <p>
-                        Need an account? <Link to="/register">Create an account</Link>
-                    </p>
                 </form>
 
-                <GoogleSignIn
-                    disabled={isSubmitting}
-                    onPendingChange={setIsSubmitting}
-                />
+                {googleEnabled && (
+                    <div className="auth-google">
+                        <span className="auth-divider">or</span>
+
+                        <GoogleSignInButton
+                            onCredential={handleGoogleCredential}
+                            disabled={isSubmitting}
+                        />
+
+                        {pendingMethod === 'google' && (
+                            <p className="auth-status" role="status">
+                                Signing in with Google…
+                            </p>
+                        )}
+                    </div>
+                )}
+
+                <p className="auth-footer">
+                    Need an account? <Link to="/register">Create an account</Link>
+                </p>
             </Card>
         </section>
     );
