@@ -11,8 +11,8 @@ interface AuthContextValue {
     user: UserResponse | null;
     isAuthenticated: boolean;
     login: (request: LoginRequest) => Promise<void>;
-    register: (request: RegisterRequest) => Promise<void>;
     googleLogin: (request: GoogleLoginRequest) => Promise<void>;
+    register: (request: RegisterRequest) => Promise<void>;
     logout: () => void;
 }
 

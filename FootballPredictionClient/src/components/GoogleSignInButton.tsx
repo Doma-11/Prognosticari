@@ -11,6 +11,7 @@ interface GoogleIdentity {
         options: {
             type: 'standard';
             theme: 'outline';
+            shape: 'pill';
             size: 'large';
             text: 'continue_with';
         }
@@ -115,6 +116,7 @@ export default function GoogleSignInButton({
                 identity.renderButton(container, {
                     type: 'standard',
                     theme: 'outline',
+                    shape: 'pill',
                     size: 'large',
                     text: 'continue_with',
                 });

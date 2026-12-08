@@ -73,21 +73,22 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         return () => window.clearTimeout(timeoutId);
     }, [session, logout]);
 
-    function saveSession(auth: AuthResponse) {
+    async function login(request: LoginRequest): Promise<void> {
+        const auth = await authApi.login(request);
         authStorage.save(auth);
         setSession(auth);
     }
 
-    async function login(request: LoginRequest): Promise<void> {
-        saveSession(await authApi.login(request));
-    }
+    const googleLogin = useCallback(async (request: GoogleLoginRequest): Promise<void> => {
+        const auth = await authApi.googleLogin(request);
+        authStorage.save(auth);
+        setSession(auth);
+    }, []);
 
     async function register(request: RegisterRequest): Promise<void> {
-        saveSession(await authApi.register(request));
-    }
-
-    async function googleLogin(request: GoogleLoginRequest): Promise<void> {
-        saveSession(await authApi.googleLogin(request));
+        const auth = await authApi.register(request);
+        authStorage.save(auth);
+        setSession(auth);
     }
 
     return (
@@ -96,8 +97,8 @@ export default function AuthProvider({ children }: AuthProviderProps) {
                 user: session?.user ?? null,
                 isAuthenticated: session !== null,
                 login,
-                register,
                 googleLogin,
+                register,
                 logout,
             }}
         >
