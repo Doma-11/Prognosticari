@@ -1,7 +1,8 @@
+import axios from 'axios';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 
 import { getApiErrorMessage } from '../api/apiError';
 import Button from '../components/Button';
@@ -18,6 +19,7 @@ type RegistrationMethod = 'password' | 'google';
 
 export default function RegisterPage() {
     const { isAuthenticated, register, googleLogin } = useAuth();
+    const navigate = useNavigate();
     const [userName, setUserName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -45,6 +47,11 @@ export default function RegisterPage() {
                 window.dispatchEvent(new Event('prognosticari:registration-complete'));
             }
         } catch (error: unknown) {
+            if (axios.isAxiosError(error) && error.response?.status === 409) {
+                navigate('/login', { replace: true });
+                return;
+            }
+
             setError(getApiErrorMessage(error));
         } finally {
             inProgress.current = false;
@@ -91,7 +98,7 @@ export default function RegisterPage() {
                         name="userName"
                         label="Username"
                         placeholder="Username"
-                        autoComplete="username"
+                        autoComplete="nickname"
                         value={userName}
                         onChange={(event) => setUserName(event.target.value)}
                         required
@@ -103,7 +110,7 @@ export default function RegisterPage() {
                         label="Email"
                         placeholder="Email"
                         type="email"
-                        autoComplete="email"
+                        autoComplete="username"
                         value={email}
                         onChange={(event) => setEmail(event.target.value)}
                         required
