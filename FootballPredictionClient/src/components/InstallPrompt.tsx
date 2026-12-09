@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import Button from './Button';
 import '../styles/install-prompt.css';
@@ -31,38 +31,47 @@ export default function InstallPrompt({ signedIn }: { signedIn: boolean }) {
             setSource('registration');
         }
 
-        function onSettingsRequest() {
-            setSource('settings');
-        }
-
         window.addEventListener('beforeinstallprompt', onInstallAvailable);
         window.addEventListener('appinstalled', onInstalled);
         window.addEventListener('prognosticari:registration-complete', onRegistrationComplete);
-        window.addEventListener('prognosticari:open-install', onSettingsRequest);
 
         return () => {
             window.removeEventListener('beforeinstallprompt', onInstallAvailable);
             window.removeEventListener('appinstalled', onInstalled);
             window.removeEventListener('prognosticari:registration-complete', onRegistrationComplete);
-            window.removeEventListener('prognosticari:open-install', onSettingsRequest);
         };
     }, []);
 
-    async function install() {
+    const install = useCallback(async () => {
         if (!installEvent) {
+            setSource('settings');
             return;
         }
 
         setInstallEvent(null);
+        setSource(null);
 
         try {
             await installEvent.prompt();
         } catch {
-            // The browser's install menu remains available.
+            setSource('settings');
         }
-    }
+    }, [installEvent]);
 
-    if (!signedIn || source === null || (installed && source === 'registration')) {
+    useEffect(() => {
+        function onSettingsRequest() {
+            if (signedIn && !installed) {
+                void install();
+            }
+        }
+
+        window.addEventListener('prognosticari:open-install', onSettingsRequest);
+        return () => {
+            window.removeEventListener('prognosticari:open-install', onSettingsRequest);
+        };
+    }, [install, installed, signedIn]);
+
+    if (!signedIn || source === null || installed) {
         return null;
     }
 
@@ -70,16 +79,15 @@ export default function InstallPrompt({ signedIn }: { signedIn: boolean }) {
         <aside className="install-prompt" aria-label="Install Prognosticari">
             <strong>Install Prognosticari</strong>
 
-            {installed ? (
-                <p>Prognosticari is installed.</p>
-            ) : installEvent ? (
+            {installEvent ? (
                 <Button type="button" onClick={() => void install()}>
                     Install
                 </Button>
             ) : (
                 <p>
-                    In your browser menu, choose Install app or Add to Home Screen.
-                    On Safari, open Share → Add to Home Screen.
+                    On iPhone or iPad, open Share → Add to Home Screen.
+                    On other devices, open your browser menu and choose Install app
+                    or Add to Home Screen.
                 </p>
             )}
 

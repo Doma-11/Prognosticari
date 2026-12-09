@@ -136,30 +136,32 @@ export default function SettingsPage() {
 
             {user && (
                 <>
-                    <Card padding="large" className="settings-card">
-                        <h2>Active tournament</h2>
+                    {user.role === 'Admin' && (
+                        <Card padding="large" className="settings-card">
+                            <h2>Active tournament</h2>
 
-                        {activeTournamentState.status === 'loading' && (
-                            <LoadingSpinner message="Loading the active tournament…" />
-                        )}
+                            {activeTournamentState.status === 'loading' && (
+                                <LoadingSpinner message="Loading the active tournament…" />
+                            )}
 
-                        {activeTournamentState.status === 'error' && (
-                            <ErrorMessage
-                                message={activeTournamentState.message}
-                                onRetry={retryActiveTournament}
-                            />
-                        )}
+                            {activeTournamentState.status === 'error' && (
+                                <ErrorMessage
+                                    message={activeTournamentState.message}
+                                    onRetry={retryActiveTournament}
+                                />
+                            )}
 
-                        {activeTournamentState.status === 'ready' && (
-                            activeTournamentState.tournament.tournamentName ? (
-                                <strong className="settings-tournament-name">
-                                    {activeTournamentState.tournament.tournamentName}
-                                </strong>
-                            ) : (
-                                <p>No active tournament has been selected.</p>
-                            )
-                        )}
-                    </Card>
+                            {activeTournamentState.status === 'ready' && (
+                                activeTournamentState.tournament.tournamentName ? (
+                                    <strong className="settings-tournament-name">
+                                        {activeTournamentState.tournament.tournamentName}
+                                    </strong>
+                                ) : (
+                                    <p>No active tournament has been selected.</p>
+                                )
+                            )}
+                        </Card>
+                    )}
 
                     <JoinTournamentCard key={user.id} />
                     <InstallCard />
